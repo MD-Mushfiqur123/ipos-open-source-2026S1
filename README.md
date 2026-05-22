@@ -1,4 +1,4 @@
-#Converter API + MCP
+# Converter API + MCP
 
 - builds the FastAPI app, wraps it with FastMCP, mounts MCP HTTP/SSE endpoints, registers resources and prompts, and starts uvicorn.
 - requirements.txt – Python dependencies.
@@ -34,26 +34,27 @@ uv sync
 ```bash
 # start the server
 
-# with Python(reommended)
+# with Python
 python -m main
 
-# with UV (install in work in progress)
+# with UV (recommended)
 uv run main.py
 
 # with just
 just run
 
 ```
+
 **To run test curl commands see doc/curl_testing/mcp_curl_testing_examples**
 
 You’ll see:
 
-- Swagger UI: http://localhost:8003/docs
-- ReDoc: http://localhost:8003/redoc
+- Swagger UI: <http://localhost:8003/docs>
+- ReDoc: <http://localhost:8003/redoc>
 
 MCP endpoints served by FastMCP:
 
-- streamable-http: http://localhost:8003/mcp
+- streamable-http: <http://localhost:8003/mcp>
 
 Each endpoint returns JSON like:
 
@@ -70,32 +71,32 @@ Our server doesn’t require auth yet, we can omit the **Authorization** header.
 
 ## Use with MCP (VS Code Example)
 
-1. Start the server as above.
-2. Point your MCP client to the process.
-
-```json
-// Example VS Code .vscode/mcp.json entry:
-{
-  "servers": {
-    "UnitConverter": {
-      "command": "python",
-      "args": ["main.py"]
+  1. Start the server as above.
+  2. Point your MCP client to the process.
+  
+  ```json
+  // Example VS Code .vscode/mcp.json entry:
+  {
+    "servers": {
+      "UnitConverter": {
+        "command": "python",
+        "args": ["main.py"]
+      }
     }
   }
-}
-```
-
-3. From the MCP client, list artifacts. You should see:
-   - Tools: celsius_to_fahrenheit, fahrenheit_to_celsius, kilometers_to_miles, miles_to_kilometers
-   - Resources: resource://unit_reference, resource://troubleshooting_guide
-   - Prompts: explain_conversion, api_usage
+  ```
+  
+  1. From the MCP client, list artifacts. You should see:
+    - Tools: celsius_to_fahrenheit, fahrenheit_to_celsius, kilometers_to_miles, miles_to_kilometers
+    - Resources: resource://unit_reference, resource://troubleshooting_guide
+    - Prompts: explain_conversion, api_usage
 
 ⸻
 
 ## Inspect with the npm MCP Inspector
 
 - explore everything (tools, resources, prompts) in a browser.
-- with the server already running on http://localhost:8003
+- with the server already running on <http://localhost:8003>
 
 ```bash
 # If env error appears
